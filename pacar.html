@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head><title>Untuk Bubub ❤️</title></head>
+<body style="background: #ffe4e6; color: #881337; font-family: sans-serif; text-align: center; padding: 40px; overflow-x: hidden;">
+
+<h1 style="font-size: 38px;">❤️ Untuk Bubub ❤️</h1>
+<p style="font-size: 18px;">Dari Firdaus. Bukan siapa-siapa, cuma orang yang sayang banget sama lu.</p>
+<br>
+
+<button onclick="hujanHati()" style="background: #f43f5e; color: white; padding: 12px 25px; border-radius: 20px; border: none; font-size: 16px; cursor: pointer; font-weight: bold;">💌 Klik dulu, ada sesuatu</button>
+<br><br>
+
+<div style="background: white; padding: 30px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 500px;">
+  <h2 id="pertanyaan">Bubub sayang gw ga? 🥺</h2>
+  <br>
+  <button onclick="sayang()" style="background: #f43f5e; color: white; padding: 15px 30px; border-radius: 15px; border: none; font-size: 20px; cursor: pointer; font-weight: bold;">IYA, SAYANG BANGET</button>
+  <br><br>
+  <button id="tombolGak" onmouseover="kabur()" onclick="kabur()" style="background: #e2e8f0; padding: 12px 25px; border-radius: 15px; border: none; font-size: 16px; cursor: pointer;">Gak</button>
+  <br><br>
+  <button onclick="alasan()" style="background: #fbbf24; color: #78350f; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer; font-weight: bold;">Kenapa gw sayang lu?</button>
+  <p id="alasanText" style="font-size: 16px; margin-top: 15px; min-height: 40px;"></p>
+</div>
+
+<br><br>
+<div style="background: #fff1f2; padding: 25px; border-radius: 20px; display: inline-block; max-width: 520px; text-align: left;">
+  <h3 style="text-align: center;">💌 Menglongtext dulu izin Dari Aku, Buat Kamu yang paling ngeselin se dunia </h3>
+  <p style="line-height: 1.8; font-size: 16px;">
+  Bubub.<br><br>
+  Gw tuh bukan tipe cowo yang pinter ngomong manis. Gw ga bisa gombal, gw ga bisa romantis kayak di film-film. Gw cool aja orangnya, diem, cuek, ya gitu deh.<br><br>
+  Tapi ga tau kenapa, kalo udah soal lu, semua cool-nya gw ilang dikit. Gw jadi cowo yang overthinking tiap malem, mikirin lu udah makan belum, lu lagi ngapain, lu lagi sama siapa, lu kangen gw apa ga.<br><br>
+  Lu tuh beda. Lu masuk ke hidup gw pas gw lagi biasa aja, terus tiba-tiba hari-hari gw jadi lebih rame, lebih lucu, lebih hidup. Chat sama lu aja udah bisa bikin mood gw yang tadinya jelek, langsung bagus lagi. Gila ga sih.<br><br>
+  Gw ga janji yang muluk-muluk. Gw ga janji bakal selalu romantis, gw ga janji bakal selalu ada 24 jam. Tapi gw janji satu hal, selama gw masih bisa, gw bakal usahain buat selalu ada buat lu. Kalo lu sedih, gw temenin. Kalo lu ngambek, gw tambahin ngambeknya hahah. Kalo lu butuh apa-apa, gw ada.<br><br>
+  Gw lagi belajar ngoding, gw lagi belajar jadi orang yang lebih baik. Dan alasan terbesarnya itu lu. Soalnya gw pengen, suatu saat nanti, kalo lu liat gw, lu bisa bangga bilang "itu cowo gw".<br><br>
+  Jadi, tolong ya, jangan pergi. Tetep di sini, jadi Sayang-nya gw terus. Gw sayang lu, lebih dari yang bisa gw omongin ASEKKKK.<br><br>
+    - Firdaus, Gua mah cool biasalah -
+  </p>
+</div>
+
+<script>
+var listAlasan = [
+  "Soalnya senyum lu itu ngeselin, bikin gw kangen terus.",
+  "Soalnya lu itu lucu, tapi lu ga sadar lu lucu.",
+  "Soalnya kalo ga chat sama lu, hari gw tuh hampa banget.",
+  "Soalnya lu satu-satunya yang bisa bikin cowo cool kayak gw jadi salting.",
+  "Soalnya gw udah terlanjur sayang, ga bisa balik lagi."
+];
+var indexAlasan = 0;
+function alasan(){
+  document.getElementById('alasanText').innerHTML = listAlasan[indexAlasan];
+  indexAlasan = (indexAlasan + 1) % listAlasan.length;
+}
+function sayang(){
+  document.getElementById('pertanyaan').innerHTML = "Tuh kan, gw tau lu juga sayang gw. ❤️<br><br>Makasih ya udah mau jadi Bubub-nya gw terus.<br>Gw sayang lu, Bubub.";
+  document.getElementById('tombolGak').style.display = 'none';
+  hujanHati();
+}
+function kabur(){
+  var tombol = document.getElementById('tombolGak');
+  tombol.style.position = 'fixed';
+  tombol.style.left = Math.random()*70 + '%';
+  tombol.style.top = Math.random()*70 + '%';
+}
+function hujanHati(){
+  for(var i=0; i<30; i++){
+    var hati = document.createElement('div');
+    hati.innerHTML = '❤️';
+    hati.style.position = 'fixed';
+    hati.style.left = Math.random()*100 + '%';
+    hati.style.top = '-20px';
+    hati.style.fontSize = '25px';
+    hati.style.pointerEvents = 'none';
+    document.body.appendChild(hati);
+    (function(h){ var pos = -20; var jatuh = setInterval(function(){ pos += 3; h.style.top = pos + 'px'; if(pos > window.innerHeight){ clearInterval(jatuh); h.remove(); } }, 20); })(hati);
+  }
+}
+</script>
+
+<br><br>
+<a href="project.html" style="background: #f43f5e; color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: bold;">⬅ Balik ke Project</a>
+
+</body>
+</html>

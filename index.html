@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Firdaus | Web Developer</title>
+<style>
+body { font-family: Arial; margin: 0; background: #0f172a; color: white; text-align: center; scroll-behavior: smooth; }
+header { padding: 50px 20px 20px; }
+h1 { font-size: 42px; margin: 10px; }
+h1 span { color: #38bdf8; }
+p { color: #cbd5e1; font-size: 17px; line-height: 1.6; }
+button { background: #38bdf8; border: none; padding: 12px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; }
+.box { display: flex; justify-content: center; gap: 20px; margin: 30px 10px; flex-wrap: wrap; }
+.card { background: #1e293b; padding: 20px; border-radius: 15px; width: 220px; }
+.section { background: #1e293b; margin: 20px auto; padding: 25px; border-radius: 15px; max-width: 600px; text-align: left; }
+.section h2 { color: #38bdf8; text-align: center; }
+.skill { background: #0f172a; padding: 10px; border-radius: 10px; margin: 8px 0; }
+a { color: #38bdf8; text-decoration: none; font-weight: bold; }
+.footer { padding: 20px; color: #94a3b8; font-size: 14px; }
+.karya { background: #0f172a; border: 1px solid #38bdf8; padding: 15px; border-radius: 12px; margin: 12px 0; }
+.karya h3 { margin: 5px 0; color: white; }
+.karya span { background: #38bdf8; color: black; font-size: 12px; padding: 3px 8px; border-radius: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+<img src="foto.jpg.jpeg" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #38bdf8;">
+<p>Halo, Saya</p>
+<h1>Firdaus Faza <span>Yusfiazka</span></h1>
+<p>Mahasiswa Informatika | UMPKU Surakarta | Calon Software Engineer</p>
+<br>
+<button onclick="document.getElementById('karya').scrollIntoView()">Lihat Karya Saya ↓</button>
+</header>
+
+<div class="box">
+<div class="card" onclick="window.location.href='coding.html'" style="cursor: pointer;"><h3>💻 Coding</h3><p>Belajar HTML, CSS, Java - Klik Disini!</p></div>
+<div class="card" onclick="window.location.href='design.html'" style="cursor: pointer;"><h3>🎨 Design</h3><p>Suka Desain UI - Klik Disini!</p></div>
+<div class="card" onclick="window.location.href='project.html'" style="cursor: pointer;"><h3>🚀 Project</h3><p>Siap Berkarya - Klik Disini!</p></div>
+</div>
+
+<div class="section">
+<h2>👋 Tentang Saya</h2>
+<p>Halo! Nama saya Firdaus Faza Yusfiazka. Saya mahasiswa Informatika di UMPKU Surakarta. Saya suka belajar ngoding, bikin web, dan bercita-cita menjadi Software Engineer profesional. Ini adalah web pertama yang saya buat sendiri!</p>
+</div>
+
+<div class="section" id="karya">
+<h2>💼 Karya Saya</h2>
+
+<div class="karya">
+<h3>🌐 1. Web Portofolio Pribadi</h3>
+<p>Web pertama saya yang menampilkan profil, skill, dan kontak saya. Dibuat dari nol tanpa template.</p>
+<span>HTML</span> <span>CSS</span> <span>JavaScript</span>
+</div>
+
+<div class="karya">
+<h3>🐍 2. Program Python - Halo Dunia</h3>
+<p>Program pertama saya di Python. Program ini menyapa user dan menampilkan nama saya di terminal.</p>
+<span>Python</span> <span>VS Code</span>
+</div>
+
+<div class="karya">
+<h3>🧮 3. Kalkulator Sederhana (Segera)</h3>
+<p>Project berikutnya yang akan saya buat: kalkulator yang bisa tambah, kurang, kali, bagi. Stay tuned!</p>
+<span>Coming Soon</span>
+</div>
+</div>
+
+<div class="section">
+<h2>🛠️ Skill Saya</h2>
+<div class="skill">🐍 Python - Belajar Dasar</div>
+<div class="skill">🌐 HTML & CSS - Bikin Web</div>
+<div class="skill">⚡ JavaScript - Bikin Tombol Hidup</div>
+<div class="skill">🎮 Problem Solving - Pantang Menyerah</div>
+</div>
+
+<div class="section" style="text-align:center;">
+<h2>📱 Kontak Saya</h2>
+<p>Mau kenalan / ngajak collab?</p>
+<p>Instagram: <a href="https://instagram.com/f1010e8._" target="_blank">@f1010e8._</a></p>
+<p>Kampus: UMPKU Surakarta</p>
+</div>
+
+<div class="footer">Dibuat dengan ❤️ oleh Firdaus - 2026</div>
+
+</body>
+</html>
