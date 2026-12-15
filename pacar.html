@@ -193,10 +193,10 @@ function hujanHati(){
     h.innerHTML = ['❤️','💖','💘','💕','💓','🥰'][Math.floor(Math.random()*6)];
     h.style.left = Math.random()*100 + 'vw';
     h.style.fontSize = (20 + Math.random()*25) + 'px';
-    h.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    h.style.animationDuration = (5 + Math.random()*2) + 's';
     document.body.appendChild(h);
-    setTimeout(function(){ h.remove(); }, 5000);
-  }, 300);
+    setTimeout(function(){ h.remove(); }, 7000);
+  }, 700);
 }
 function kabur(){
   var b = document.getElementById('btnGak');
