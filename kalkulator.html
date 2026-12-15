@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Kalkulator - Firdaus</title></head>
+<body style="background: #0f172a; color: white; font-family: sans-serif; text-align: center; padding: 30px;">
+<h1>🧮 Kalkulator Saya</h1>
+<p>Project ke-2 saya, beneran bisa ngitung!</p>
+
+<div style="background: #1e293b; padding: 20px; border-radius: 15px; display: inline-block; width: 250px;">
+  <input id="layar" style="width: 90%; padding: 15px; font-size: 20px; text-align: right; border-radius: 10px; border: none; margin-bottom: 10px;" readonly placeholder="0">
+  <br>
+  <button onclick="tambah('7')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">7</button>
+  <button onclick="tambah('8')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">8</button>
+  <button onclick="tambah('9')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">9</button>
+  <button onclick="tambah('+')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #38bdf8;">+</button>
+  <br>
+  <button onclick="tambah('4')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">4</button>
+  <button onclick="tambah('5')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">5</button>
+  <button onclick="tambah('6')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">6</button>
+  <button onclick="tambah('-')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #38bdf8;">-</button>
+  <br>
+  <button onclick="tambah('1')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">1</button>
+  <button onclick="tambah('2')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">2</button>
+  <button onclick="tambah('3')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">3</button>
+  <button onclick="tambah('*')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #38bdf8;">x</button>
+  <br>
+  <button onclick="hapus()" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #f87171;">C</button>
+  <button onclick="tambah('0')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px;">0</button>
+  <button onclick="hitung()" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #4ade80;">=</button>
+  <button onclick="tambah('/')" style="padding: 15px 20px; margin: 3px; border-radius: 10px; border: none; font-size: 16px; background: #38bdf8;">/</button>
+</div>
+
+<script>
+function tambah(angka){ document.getElementById('layar').value += angka; }
+function hapus(){ document.getElementById('layar').value = ''; }
+function hitung(){ try{ document.getElementById('layar').value = eval(document.getElementById('layar').value); } catch(e){ document.getElementById('layar').value = 'Error'; } }
+</script>
+
+<br><br>
+<a href="project.html" style="background: #38bdf8; color: black; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: bold;">⬅ Balik ke Project</a>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan 📚 | Pinjam Buku Online</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--bg:#f8f7f4;--card:#fff;--text:#1a1a1a;--muted:#666;--primary:#2563eb;--border:#e5e5e5}
+body.dark{--bg:#111827;--card:#1f2937;--text:#f9fafb;--muted:#9ca3af;--border:#374151}
+body{background:var(--bg);color:var(--text);transition:.3s}
+header{background:#111827;color:#fff;padding:18px 20px;position:sticky;top:0;z-index:10}
+.nav{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-weight:600}
+.logo{font-size:20px;font-weight:800}
+.hero{max-width:1100px;margin:25px auto;padding:0 20px}
+.hero h1{font-size:32px;line-height:1.2}
+.hero p{color:var(--muted);margin:8px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:14px;text-align:center}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.controls{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.controls input,.controls select{padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);flex:1;min-width:160px}
+.btn{padding:12px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:700}
+.btn-p{background:var(--primary);color:#fff}
+.btn-dark{background:#fff;color:#111}
+.grid{max-width:1100px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.cover{height:160px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.body{padding:14px}
+.badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:20px;background:#dbeafe;color:#1e40af;font-weight:700}
+.badge.komik{background:#fef3c7;color:#92400e}.badge.manga{background:#fce7f3;color:#9d174d}.badge.self{background:#dcfce7;color:#166534}
+.body h3{margin:8px 0 4px;font-size:16px}
+.body small{color:var(--muted)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:13px}
+.stars{color:#f59e0b}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;padding:9px;border:none;border-radius:9px;cursor:pointer;font-weight:700}
+.pinjam{background:var(--primary);color:#fff}.fav{background:#f3f4f6}.fav.active{background:#fee2e2}
+.pagination{display:flex;justify-content:center;gap:8px;margin:20px 0 40px}
+.pagination button{padding:9px 14px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;cursor:pointer}
+.pagination button.active{background:var(--primary);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal.open{display:flex}
+.modal-box{background:var(--card);color:var(--text);max-width:500px;width:100%;border-radius:18px;padding:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;display:none;z-index:100}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">📚 Library</div><div style="display:flex;gap:12px;align-items:center"><a href="project.html">← Project</a><a href="index.html">🏠 Home</a><button class="btn btn-dark" onclick="toggleDark()">🌙 Mode</button></div></div></header>
+
+<div class="hero">
+<h1>Temukan Buku Favoritmu,<br>Pinjam Dalam 1 Klik.</h1>
+<p>24+ Koleksi Novel, Komik, Manga & Self-Development. Gratis, tanpa ribet.</p>
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span>Total Buku</span></div>
+<div class="stat"><b id="stTersedia">0</b><span>Tersedia</span></div>
+<div class="stat"><b id="stPinjam">0</b><span>Sedang Dipinjam</span></div>
+<div class="stat"><b id="stFav">0</b><span>Favorit ❤️</span></div>
+</div>
+</div>
+
+<div class="controls">
+<input id="search" placeholder="🔍 Cari judul, penulis..." oninput="page=1;tampilkan()">
+<select id="cat" onchange="page=1;tampilkan()"><option value="semua">Semua Kategori</option><option value="Novel">Novel</option><option value="Komik">Komik</option><option value="Manga">Manga</option><option value="Self-Development">Self-Development</option></select>
+<select id="status" onchange="page=1;tampilkan()"><option value="semua">Semua Status</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option><option value="favorit">Favorit Saya</option></select>
+<select id="sort" onchange="tampilkan()"><option value="populer">Urutkan: Paling Populer</option><option value="az">A - Z</option><option value="rating">Rating Tertinggi</option><option value="tahun">Tahun Terbaru</option></select>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="pagination" id="pag"></div>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const books=[
+{id:1,judul:"Dilan 1990",penulis:"Pidi Baiq",kategori:"Novel",tahun:2014,rating:4.8,emoji:"💌",desc:"Kisah cinta Dilan dan Milea di Bandung tahun 1990 yang legendaris.",warna:"#fee2e2"},
+{id:2,judul:"Laskar Pelangi",penulis:"Andrea Hirata",kategori:"Novel",tahun:2005,rating:4.9,emoji:"🌈",desc:"Perjuangan 10 anak Belitung mengejar mimpi dan pendidikan.",warna:"#dbeafe"},
+{id:3,judul:"Bumi Manusia",penulis:"Pramoedya Ananta Toer",kategori:"Novel",tahun:1980,rating:4.9,emoji:"🌏",desc:"Karya sastra Indonesia paling berpengaruh tentang perjuangan dan cinta.",warna:"#fef3c7"},
+{id:4,judul:"Hujan",penulis:"Tere Liye",kategori:"Novel",tahun:2016,rating:4.7,emoji:"🌧️",desc:"Lail dan Esok, tentang hujan, kehilangan, dan harapan.",warna:"#e0e7ff"},
+{id:5,judul:"Mariposa",penulis:"Luluk HF",kategori:"Novel",tahun:2018,rating:4.6,emoji:"🦋",desc:"Acha yang ngejar-ngejar Iqbal, cowok cuek yang pintar.",warna:"#fce7f3"},
+{id:6,judul:"Ancika 1995",penulis:"Pidi Baiq",kategori:"Novel",tahun:2021,rating:4.7,emoji:"💘",desc:"Lanjutan Dilan, kali ini Dilan ketemu Ancika.",warna:"#ffedd5"},
+{id:7,judul:"One Piece Vol. 1",penulis:"Eiichiro Oda",kategori:"Komik",tahun:1997,rating:5.0,emoji:"🏴‍☠️",desc:"Luffy memulai petualangan jadi Raja Bajak Laut!",warna:"#dbeafe"},
+{id:8,judul:"Doraemon Vol. 1",penulis:"Fujiko F. Fujio",kategori:"Komik",tahun:1969,rating:4.8,emoji:"🤖",desc:"Robot kucing dari masa depan yang bantu Nobita.",warna:"#e0f2fe"},
+{id:9,judul:"Si Juki",penulis:"Faza Meonk",kategori:"Komik",tahun:2011,rating:4.5,emoji:"😂",desc:"Komik lokal paling kocak, Juki si anti-mainstream.",warna:"#fef9c3"},
+{id:10,judul:"Naruto Vol. 1",penulis:"Masashi Kishimoto",kategori:"Manga",tahun:1999,rating:4.9,emoji:"🍥",desc:"Naruto, ninja yang pengen jadi Hokage!",warna:"#ffedd5"},
+{id:11,judul:"Detective Conan",penulis:"Gosho Aoyama",kategori:"Manga",tahun:1994,rating:4.8,emoji:"🕵️",desc:"Shinichi yang mengecil jadi Conan dan pecahkan kasus.",warna:"#e2e8f0"},
+{id:12,judul:"Jujutsu Kaisen",penulis:"Gege Akutami",kategori:"Manga",tahun:2018,rating:4.8,emoji:"👊",desc:"Yuji Itadori vs kutukan, aksi paling brutal!",warna:"#ede9fe"},
+{id:13,judul:"Demon Slayer",penulis:"Koyoharu Gotouge",kategori:"Manga",tahun:2016,rating:4.9,emoji:"⚔️",desc:"Tanjiro lawan iblis demi adiknya Nezuko.",warna:"#fee2e2"},
+{id:14,judul:"One Punch Man",penulis:"ONE",kategori:"Manga",tahun:2009,rating:4.7,emoji:"🦸",desc:"Saitama, pahlawan yang kalahkan musuh 1 pukulan.",warna:"#fef3c7"},
+{id:15,judul:"Attack on Titan",penulis:"Hajime Isayama",kategori:"Manga",tahun:2009,rating:4.9,emoji:"🧱",desc:"Eren vs Titan, misteri dibalik tembok.",warna:"#e5e7eb"},
+{id:16,judul:"Atomic Habits",penulis:"James Clear",kategori:"Self-Development",tahun:2018,rating:4.9,emoji:"⚡",desc:"Cara membangun kebiasaan kecil yang hasilnya besar.",warna:"#dcfce7"},
+{id:17,judul:"Filosofi Teras",penulis:"Henry Manampiring",kategori:"Self-Development",tahun:2019,rating:4.8,emoji:"🧘",desc:"Filosofi Stoik untuk hidup lebih tenang dan bahagia.",warna:"#d1fae5"},
+{id:18,judul:"Seni Berbicara",penulis:"Dale Carnegie",kategori:"Self-Development",tahun:1936,rating:4.6,emoji:"🎤",desc:"Cara memenangkan teman dan mempengaruhi orang.",warna:"#fef9c3"},
+{id:19,judul:"Rich Dad Poor Dad",penulis:"Robert Kiyosaki",kategori:"Self-Development",tahun:1997,rating:4.7,emoji:"💰",desc:"Mindset uang yang ga diajarin di sekolah.",warna:"#dcfce7"},
+{id:20,judul:"Bicara Itu Ada Seninya",penulis:"Oh Su Hyang",kategori:"Self-Development",tahun:2018,rating:4.5,emoji:"💬",desc:"Teknik komunikasi biar didengerin dan disukai.",warna:"#e0e7ff"},
+{id:21,judul:"Komet",penulis:"Tere Liye",kategori:"Novel",tahun:2016,rating:4.7,emoji:"☄️",desc:"Petualangan Raib, Seli, Ali ke dunia paralel.",warna:"#ede9fe"},
+{id:22,judul:"Pulang",penulis:"Tere Liye",kategori:"Novel",tahun:2015,rating:4.8,emoji:"🏠",desc:"Buku tentang keluarga, pengorbanan, dan pulang.",warna:"#ffedd5"},
+{id:23,judul:"My Hero Academia",penulis:"Kohei Horikoshi",kategori:"Manga",tahun:2014,rating:4.6,emoji:"💥",desc:"Deku, anak tanpa quirk yang pengen jadi hero.",warna:"#fee2e2"},
+{id:24,judul:"Spy x Family",penulis:"Tatsuya Endo",kategori:"Manga",tahun:2019,rating:4.8,emoji:"🕶️",desc:"Keluarga palsu yang paling kocak dan seru!",warna:"#dbeafe"},
+];
+let pinjam=JSON.parse(localStorage.getItem('pinjam_v2')||'[]');
+let fav=JSON.parse(localStorage.getItem('fav_v2')||'[]');
+let page=1; const perPage=8;
+function save(){localStorage.setItem('pinjam_v2',JSON.stringify(pinjam));localStorage.setItem('fav_v2',JSON.stringify(fav));}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
+function toggleDark(){document.body.classList.toggle('dark')}
+function tampilkan(){
+let q=document.getElementById('search').value.toLowerCase();
+let cat=document.getElementById('cat').value;
+let st=document.getElementById('status').value;
+let sort=document.getElementById('sort').value;
+let f=books.filter(b=> (b.judul+' '+b.penulis).toLowerCase().includes(q) && (cat==='semua'||b.kategori===cat) && (st==='semua'||(st==='tersedia'&&!pinjam.includes(b.id))||(st==='dipinjam'&&pinjam.includes(b.id))||(st==='favorit'&&fav.includes(b.id))));
+if(sort==='az') f.sort((a,b)=>a.judul.localeCompare(b.judul));
+if(sort==='rating') f.sort((a,b)=>b.rating-a.rating);
+if(sort==='tahun') f.sort((a,b)=>b.tahun-a.tahun);
+if(sort==='populer') f.sort((a,b)=>b.rating-a.rating);
+document.getElementById('stTotal').textContent=books.length;
+document.getElementById('stTersedia').textContent=books.length-pinjam.length;
+document.getElementById('stPinjam').textContent=pinjam.length;
+document.getElementById('stFav').textContent=fav.length;
+let totalPage=Math.ceil(f.length/perPage)||1; if(page>totalPage) page=totalPage;
+let data=f.slice((page-1)*perPage, page*perPage);
+document.getElementById('grid').innerHTML=data.map(b=>{
+let isP=pinjam.includes(b.id); let isF=fav.includes(b.id);
+return `<div class="card"><div class="cover" style="background:${b.warna}" onclick="detail(${b.id})">${b.emoji}</div><div class="body"><span class="badge ${b.kategori==='Komik'?'komik':b.kategori==='Manga'?'manga':b.kategori==='Self-Development'?'self':''}">${b.kategori}</span><h3 onclick="detail(${b.id})">${b.judul}</h3><small>${b.penulis} • ${b.tahun}</small><div class="meta"><span class="stars">⭐ ${b.rating}</span><span>${isP?'📕 Dipinjam':'✅ Tersedia'}</span></div><div class="actions"><button class="pinjam" onclick="event.stopPropagation();togglePinjam(${b.id})">${isP?'Kembalikan':'Pinjam'}</button><button class="fav ${isF?'active':''}" onclick="event.stopPropagation();toggleFav(${b.id})">${isF?'❤️':'🤍'}</button></div></div></div>`
+}).join('')||'<p style="grid-column:1/-1;text-align:center;padding:40px">Buku tidak ditemukan 😢 Coba kata kunci lain!</p>';
+let pag=''; for(let i=1;i<=totalPage;i++) pag+=`<button class="${i===page?'active':''}" onclick="page=${i};tampilkan();window.scrollTo({top:0,behavior:'smooth'})">${i}</button>`;
+document.getElementById('pag').innerHTML=pag;
+}
+function togglePinjam(id){
+if(pinjam.includes(id)){pinjam=pinjam.filter(x=>x!==id); toast('✅ Buku dikembalikan! Makasih!');}
+else{pinjam.push(id); let d=new Date(); d.setDate(d.getDate()+7); toast('🎉 Berhasil pinjam! Kembali sebelum '+d.toLocaleDateString('id-ID')); }
+save(); tampilkan(); closeModal();
+}
+function toggleFav(id){
+if(fav.includes(id)){fav=fav.filter(x=>x!==id); toast('Dihapus dari favorit');}
+else{fav.push(id); toast('❤️ Ditambah ke favorit!');}
+save(); tampilkan();
+}
+function detail(id){
+let b=books.find(x=>x.id===id); let isP=pinjam.includes(id);
+document.getElementById('modal').classList.add('open');
+document.getElementById('modalBox').innerHTML=`<div style="text-align:center"><div style="font-size:80px;background:${b.warna};padding:25px;border-radius:14px">${b.emoji}</div><h2 style="margin:12px 0 4px">${b.judul}</h2><p style="color:var(--muted)">${b.penulis} • ${b.tahun} • ⭐ ${b.rating}</p><p style="margin:14px 0;line-height:1.6">${b.desc}</p><p style="font-size:13px">📚 Kategori: ${b.kategori} | Status: ${isP?'Dipinjam (Kembali 7 hari)':'Tersedia'}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-p" style="flex:1" onclick="togglePinjam(${id})">${isP?'Kembalikan Buku':'Pinjam Buku Ini'}</button><button class="btn" onclick="closeModal()">Tutup</button></div></div>`;
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal') closeModal()});
+tampilkan();
+</script>
+</body>
+</html>
