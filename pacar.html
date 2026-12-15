@@ -21,12 +21,12 @@
   @keyframes jatuh { to { transform: translateY(110vh) rotate(720deg); opacity: 0.8; } }
   .layar { display: none; padding: 20px 15px 60px; }
   .layar.aktif { display: block; }
-  .amplop { font-size: 110px; cursor: pointer; animation: goyang 1s infinite; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+  .amplop { font-size: clamp(80px, 20vw, 110px); cursor: pointer; animation: goyang 1s infinite; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
   @keyframes goyang { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.1)} }
   .kotak {
     background: white; color: #881337;
     padding: 28px 22px; border-radius: 35px;
-    max-width: 580px; margin: 15px auto;
+    max-width: 580px; width: 100%; margin: 15px auto;
     text-align: left; line-height: 1.9; font-size: 16px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     border: 5px solid #ff0a54;
@@ -48,14 +48,26 @@
     width: 100%; margin-top: 15px;
   }
   .btn2 { background: white; color: #ff0a54; border: 3px solid #ff0a54; width: auto !important; padding: 10px 22px !important; font-size: 15px !important; display: inline-block; }
-  .judul { font-size: 38px; text-shadow: 3px 3px 0 #ff0a54, 6px 6px 0 rgba(0,0,0,0.2); line-height: 1.2; }
+  .judul { font-size: clamp(28px, 8vw, 38px); text-shadow: 3px 3px 0 #ff0a54, 6px 6px 0 rgba(0,0,0,0.2); line-height: 1.2; }
   .love-bar {
     background: white; color: #ff0a54; border-radius: 30px;
-    padding: 12px; max-width: 580px; margin: 15px auto;
+    padding: 12px; max-width: 580px; width: 100%; margin: 15px auto;
     font-weight: bold; font-size: 15px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
   }
   .stiker { font-size: 34px; letter-spacing: 5px; }
+  @media (max-width: 600px) {
+    .layar { padding: 15px 12px 50px; }
+    .kotak { padding: 24px 16px; font-size: 15px; line-height: 1.8; border-radius: 25px; border-width: 3px; }
+    .kotak::before { font-size: 11px; padding: 5px 12px; }
+    .btn { font-size: 16px; padding: 14px 20px; }
+    .love-bar { font-size: 13px; padding: 10px 8px; }
+    .stiker { font-size: 26px; }
+  }
+  @media (max-width: 380px) {
+    .kotak { padding: 20px 12px; font-size: 14px; }
+    .btn { font-size: 15px; }
+  }
 </style>
 </head>
 <body>
@@ -121,7 +133,7 @@
   <div class="kotak" style="text-align:center;">
     <h2>Bubub sayang aku ga? 🥺👉👈</h2>
     <button class="btn" onclick="diterima()">IYA SAYANG BANGETTT ❤️❤️❤️</button>
-    <button id="btnGak" class="btn btn2" onmouseover="kabur()" onclick="kabur()">Gak 😒</button>
+    <button id="btnGak" class="btn btn2" onmouseover="kabur()" ontouchstart="kabur()" onclick="kabur()">Gak 😒</button>
     <p id="hasil" style="font-size:18px; font-weight:bold; margin-top:15px;"></p>
   </div>
   <p style="font-weight:bold;">Dibuat pake sayang yang polll, khusus buat Bubub doang 💖</p>
