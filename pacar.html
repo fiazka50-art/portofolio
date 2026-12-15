@@ -1,109 +1,154 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buat Marsha ❤️</title>
+<title>Untuk Bubub 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
+    * { box-sizing: border-box; }
   body {
-    background: linear-gradient(180deg, #fff1f2, #ffe4e6, #fecdd3);
-    min-height:100vh;
-    padding:20px 16px 40px;
-    color:#881337;
-    overflow-x:hidden;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff0a54, #ff477e, #ff8fab, #ffc2d1);
+    background-size: 300% 300%;
+    animation: bgGerak 6s ease infinite;
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
-  .container { max-width:520px; margin:0 auto; text-align:center; }
-  .hati { font-size:60px; animation: degup 1s infinite; display:inline-block; }
-  @keyframes degup { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.2);} }
-  h1 { font-size:28px; margin:10px 0 5px; color:#be123c; }
-  .nama { font-size:32px; font-weight:800; color:#9f1239; }
-  .sub { font-size:14px; color:#fb7185; margin-bottom:20px; }
-  .card {
-    background:white;
-    border-radius:20px;
-    padding:22px 18px;
-    box-shadow:0 10px 30px rgba(190,18,60,0.15);
-    margin-bottom:16px;
-    text-align:left;
+  @keyframes bgGerak { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .hati { position: fixed; top: -40px; z-index: 999; pointer-events: none; animation: jatuh linear forwards; }
+  @keyframes jatuh { to { transform: translateY(110vh) rotate(720deg); opacity: 0.8; } }
+  .layar { display: none; padding: 20px 15px 60px; }
+  .layar.aktif { display: block; }
+  .amplop { font-size: clamp(80px, 20vw, 110px); cursor: pointer; animation: goyang 1s infinite; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); }
+  @keyframes goyang { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.1)} }
+  .kotak {
+    background: white; color: #881337;
+    padding: 28px 22px; border-radius: 35px;
+    max-width: 580px; width: 100%; margin: 15px auto;
+    text-align: left; line-height: 1.9; font-size: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border: 5px solid #ff0a54;
+    position: relative;
   }
-  .card h2 { font-size:18px; margin-bottom:10px; text-align:center; }
-  .card p { font-size:15px; line-height:1.7; color:#4c0519; }
-  .alasan { list-style:none; margin-top:10px; }
-  .alasan li {
-    background:#fff1f2;
-    padding:10px 12px;
-    border-radius:12px;
-    margin-bottom:8px;
-    font-size:14px;
+  .kotak::before {
+    content: "💖 BUBUB ONLY 💖";
+    position: absolute; top: -16px; left: 50%;
+    transform: translateX(-50%);
+    background: #ff0a54; color: white;
+    padding: 6px 18px; border-radius: 30px;
+    font-size: 13px; font-weight: bold; white-space: nowrap;
   }
-  .btn-lagu {
-    background:#fb7185; color:white; border:none;
-    padding:14px 26px; border-radius:30px;
-    font-weight:bold; font-size:16px; cursor:pointer;
-    box-shadow:0 8px 20px rgba(251,113,133,0.45);
-    width:100%;
+  .btn {
+    background: #ff0a54; color: white;
+    padding: 16px 30px; border-radius: 50px; border: none;
+    font-size: 19px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255,10,84,0.6);
+    width: 100%; margin-top: 15px;
   }
-  .btn-lagu:active { transform:scale(0.97); }
-  .judul-lagu { font-size:13px; color:#fda4af; margin-top:8px; }
-  .btn-wa {
-    display:block; background:#25D366; color:white;
-    text-decoration:none; padding:14px; border-radius:30px;
-    font-weight:bold; font-size:15px; margin-top:16px;
+  .btn2 { background: white; color: #ff0a54; border: 3px solid #ff0a54; width: auto !important; padding: 10px 22px !important; font-size: 15px !important; display: inline-block; }
+  .judul { font-size: clamp(28px, 8vw, 38px); text-shadow: 3px 3px 0 #ff0a54, 6px 6px 0 rgba(0,0,0,0.2); line-height: 1.2; }
+  .love-bar {
+    background: white; color: #ff0a54; border-radius: 30px;
+    padding: 12px; max-width: 580px; width: 100%; margin: 15px auto;
+    font-weight: bold; font-size: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
   }
-  .footer { font-size:12px; color:#fb7185; margin-top:20px; }
-  .foto {
-    width:100%; border-radius:16px; margin-bottom:12px;
-    object-fit:cover; max-height:320px;
+  .stiker { font-size: 34px; letter-spacing: 5px; }
+  .btn-lagu-melayang {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 1000; background: white; color: #ff0a54;
+    border: 3px solid #ff0a54; padding: 10px 20px; border-radius: 50px;
+    font-weight: bold; font-size: 14px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35); white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .layar { padding: 15px 12px 50px; }
+    .kotak { padding: 24px 16px; font-size: 15px; line-height: 1.8; border-radius: 25px; border-width: 3px; }
+    .kotak::before { font-size: 11px; padding: 5px 12px; }
+    .btn { font-size: 16px; padding: 14px 20px; }
+    .love-bar { font-size: 13px; padding: 10px 8px; }
+    .stiker { font-size: 26px; }
+  }
+  @media (max-width: 380px) {
+    .kotak { padding: 20px 12px; font-size: 14px; }
+    .btn { font-size: 15px; }
   }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="hati">❤️</div>
-  <h1>Halo Cantikku,</h1>
-  <div class="nama">Marsha ✨</div>
-  <p class="sub">Web ini aku bikin khusus buat kamu</p>
-
-  <!-- TOMBOL LAGU -->
-  <div class="card" style="text-align:center;">
-    <button id="btnLagu" onclick="putarLagu()" class="btn-lagu">🎵 Putar Lagu Buat Kamu ❤️</button>
-    <p class="judul-lagu">Nadhif Basalamah - Penjaga Hati</p>
-  </div>
-
-  <!-- SURAT -->
-  <div class="card">
-    <h2>💌 Surat Buat Kamu</h2>
-    <p>
-      Hai Bubub...<br><br>
-      Aku bikin web ini karena aku mau kamu tau, kalau kamu itu spesial banget buat aku.
-      <br><br>
-      <i>"Karna bersamamu semua terasa indah. Gundah gulana hatiku pun hancur sirna."</i>
-      <br><br>
-      Makasih ya udah mau jadi penjaga hati aku. Jangan pergi-pergi ya? ❤️
-      <br><br>
-            - Dari Fiazka, yang sayang banget sama kamu
-    </p>
-  </div>
-
-  <!-- ALASAN -->
-  <div class="card">
-    <h2>Kenapa Aku Sayang Kamu?</h2>
-    <ul class="alasan">
-      <li>🥰 1. Senyum kamu bikin hari aku langsung cerah</li>
-      <li>😍 2. Kamu cantik, apalagi kalo lagi ngambek</li>
-      <li>❤️ 3. Cuma sama kamu aku bisa jadi diri sendiri</li>
-      <li>✨ 4. Kamu adalah rumah buat hati aku</li>
-    </ul>
-  </div>
-
-  <a class="btn-wa" href="https://wa.me/6281234567890?text=Aku%20udah%20buka%20web-nya%20sayang%20❤️" target="_blank">💬 Balas Aku di WA</a>
-
-  <p class="footer">Dibikin pake ❤️ sama Fiazka • Buat Marsha doang</p>
+<div id="layar0" class="layar aktif">
+  <p style="font-size:50px; margin:40px 0 0;">💌💖💌</p>
+  <h1 class="judul">ADA SURAT<br>BUAT BUBUB!</h1>
+  <p style="font-size:18px; font-weight:bold;">Dari Firdaus, cowok cool yang bucinnya cuma ke kamu doang 🥺👉👈</p>
+  <div class="amplop" onclick="buka()">💌</div>
+  <p style="font-weight:bold; font-size:18px;">👆 KLIK AMPLOP-NYA BUB! 👆</p>
+  <p style="font-size:14px; opacity:0.9;">Awas, isinya bucin parah, jangan kaget ya...</p>
+  <p style="font-size:14px; font-weight:bold; margin-top:10px;">🎵 Jangan lupa klik tombol lagu di bawah ya, ada Penjaga Hati buat kamu!</p>
 </div>
 
-<!-- YOUTUBE DISEMBUNYIIN, SUARANYA AJA -->
+<div id="layar1" class="layar">
+  <div class="stiker">🥺 💘 🫶 💖 ✨</div>
+  <h1 class="judul">Untuk Bubub ❤️</h1>
+  <p style="font-weight:bold;">Dari Firdaus. Cowok cool yang kalo soal kamu jadi bucin.</p>
+  <div class="love-bar">❤️ Sayang Level: 999999999999999% - UDAH GA BISA DIUKUR ❤️</div>
+  <div class="kotak">
+    <h3 style="text-align:center;">💌 Menglongtext dulu izin Dari Aku,<br>Buat Kamu yang paling ngeselin se dunia<br>✨ Halaman 1 ✨</h3>
+    <p>
+    Bubub,<br><br>
+    Aku tuh bukan tipe cowok yang pinter ngomong manis. Aku ga bisa gombal, aku ga bisa romantis kayak di film-film. Aku cool aja orangnya, diem, cuek, sok jual mahal.<br><br>
+    Tapi ga tau kenapa, kalo udah soal kamu, semua cool-nya aku ilang dikit. Aku jadi cowok yang overthinking tiap malem, mikirin kamu udah makan belum, kamu kenapa hari ini diem aja, kamu marah ga sih sama aku? Padahal kamu nya biasa aja.<br><br>
+    Sumpah ya, kadang aku sendiri ketawa sama diri aku sendiri. Aku yang biasanya bodo amat sama semua orang, bisa-bisanya tiap jam ngecek HP cuma buat liat kamu udah bales chat aku apa belum. Aku yang biasanya sok cool, sok ga peduli, bisa-bisanya salting cuma gara-gara kamu bilang "halo" doang. Gila ga sih kamu, efeknya segitu besarnya.<br><br>
+    Kamu tuh beda. Kamu masuk ke hidup aku pas aku lagi biasa aja, terus tiba-tiba hari-hari aku jadi lebih rame, lebih lucu, lebih hidup. Chat sama kamu tuh jadi hal yang paling aku tungguin, walaupun isinya kadang kita berantem hal ga jelas, terus baikan lagi, terus berantem lagi. Capek? ya ngga lah yakali haha. Tapi aku ga pernah bosen.<br><br>
+    Justru itu yang bikin aku nyaman. Kita tuh ga jaim-jaiman. Kalo kesel ya bilang kesel, kalo kangen ya bilang kangen, kalo ngeselin ya aku bilang kamu ngeselin. Tapi abis itu ya udah, baikan lagi. Ga ada drama yang sampe bikin kita beneran pergi. Soalnya kita berdua tau, ujung-ujungnya ya balik lagi ke satu sama lain.<br><br>
+    Aku ga janji yang muluk-muluk. Aku ga janji bakal selalu romantis, aku ga janji bakal selalu ada 24 jam. Tapi aku janji satu hal, selama aku bisa, aku bakal tetep di sini. Kalo kamu lagi sedih, aku temenin. Kalo kamu lagi marah, aku dengerin, walaupun kadang aku juga ikut kesel. Kalo kamu lagi capek sama dunia, sini, cerita aja ke aku.
+    </p>
+    <button class="btn" onclick="pindah('layar1','layar2')">LANJUT HALAMAN 2 💘 ➡️</button>
+    <p style="text-align:center; font-size:13px;">⚠️ Halaman 2 lebih bucin lagi, siap-siap ya!</p>
+  </div>
+</div>
+
+<div id="layar2" class="layar">
+  <div class="stiker">💖💖💖💖💖</div>
+  <h1 class="judul">Halaman 2<br>Yang Paling Dalem 🥺</h1>
+  <div class="kotak">
+    <p>
+    Oke, lanjut ya bub.<br><br>
+    Aku lagi belajar ngoding, aku lagi belajar jadi orang yang lebih baik. Dan alasan terbesarnya itu kamu. Soalnya aku pengen, suatu saat nanti, aku bisa bangga nunjukin ke kamu, "lihat, ini hasil aku belajar, ini buat kamu juga."<br><br>
+    Serius. Dulu aku belajar tuh ya buat aku sendiri. Sekarang tuh beda. Tiap aku belajar sesuatu, tiap aku berhasil bikin sesuatu, orang pertama yang pengen aku kasih tau itu kamu. Aku pengen kamu liat proses aku. Dari aku yang ga bisa apa-apa, sampe aku bisa bikin web kayak gini cuma buat kamu. asek ga bub?Tapi aku bangga, soalnya ini bukti kalo kamu tuh bener-bener bikin aku pengen jadi lebih baik.<br><br>
+    Mungkin aku bukan yang paling ganteng, bukan yang paling pinter, bukan yang paling kaya. Tapi kalo soal sayang, behhh SAYANGGG POLLL BOSSS jotos pye.<br><br>
+    Kamu tau ga, kalo sayang itu bisa diukur, punya aku ke kamu tuh udah luber-luber. Udah ga muat lagi. Tiap hari nambah terus. Tiap hari aku makin sayang, makin kangen, makin ga bisa jauh dari kamu. Heran aku, kok bisa sih ada orang yang ngeselinnya segini tapi sayangnya segini juga.<br><br>
+    Kamu tuh ngeselin, sumpah. Ngeselin banget. Tapi anehnya, ngeselinnya itu yang bikin aku ga bisa pergi. Kalo kamu ga ada, sepi. Kalo kamu ada, rame, tapi rame yang aku suka.<br><br>
+    Kalo kamu lagi diem aja, aku bingung. Kalo kamu lagi ngambek, aku pusing. Kalo kamu lagi ga bales chat, aku overthinking. Tapi kalo kamu lagi ketawa, aku ikut ketawa. Kalo kamu lagi cerita panjang lebar, aku dengerin sampe habis, walaupun kadang aku sambil senyum-senyum sendiri karena paham ga paham yh maaf hahah.<br><br>
+    Jadi, tolong ya, jangan pergi. Tetep di sini, jadi Sayang-nya aku terus. Aku sayang kamu, lebih dari yang bisa aku omongin ASEKKK.<br><br>
+    Aku ga mau kamu jadi orang lain. Aku mau kamu tetep jadi kamu yang sekarang. Yang ngeselin, yang lucu, yang cerewet, yang manja, yang kadang bikin aku kesel tapi abis itu bikin aku kangen lagi. Itu semua paket lengkapnya kamu, dan aku sayang sama semuanya.<br><br>
+    Jangan bosen sama aku ya, bub. Aku bakal terus berusaha jadi yang terbaik buat kamu, walaupun kadang aku masih kocak dan ga peka. Maafin aku kalo sering bikin kamu kesel karena udah dari sononya, ya?<br><br>
+    Maafin aku kalo kadang aku sok cool, sok cuek, sok jual mahal. Padahal dalem hati aku tuh pengen banget bilang "aku kangen, aku sayang kamu". Aku lagi belajar buat lebih peka, lebih perhatian, lebih ngertiin kamu. Pelan-pelan ya, tapi aku janji aku bakal usahain terus.<br><br>
+    Pokoknya, dari sekian banyak orang di dunia ini, aku bersyukur banget yang nyangkut di hati aku itu kamu. Bukan orang lain. Kamu. Si paling ngeselin se dunia, tapi juga si paling aku sayang se dunia.<br><br>
+    <b>- Firdaus, Aku mah cool biasalah -</b><br>
+    <span style="font-size:30px;">❤️❤️❤️❤️❤️❤️❤️</span>
+    </p>
+    <button class="btn" onclick="pindah('layar2','layar3')">ADA PERTANYAAN TERAKHIR 💖</button>
+    <button class="btn btn2" onclick="pindah('layar2','layar1')">⬅️ Baca Lagi Halaman 1</button>
+  </div>
+</div>
+
+<div id="layar3" class="layar">
+  <p style="font-size:80px;">😍</p>
+  <h1 class="judul">TERAKHIR BUB,<br>JAWAB JUJUR YA 🥺</h1>
+  <div class="kotak" style="text-align:center;">
+    <h2>Bubub sayang aku ga? 🥺👉👈</h2>
+    <button class="btn" onclick="diterima()">IYA SAYANG BANGETTT ❤️❤️❤️</button>
+    <button id="btnGak" class="btn btn2" onmouseover="kabur()" ontouchstart="kabur()" onclick="kabur()">Gak 😒</button>
+    <p id="hasil" style="font-size:18px; font-weight:bold; margin-top:15px;"></p>
+  </div>
+  <p style="font-weight:bold;">Dibuat pake sayang yang polll, khusus buat Bubub doang 💖</p>
+</div>
+
+<button id="btnLagu" class="btn-lagu-melayang" onclick="putarLagu()">🎵 Putar Penjaga Hati ❤️</button>
+
 <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
   <div id="playerYT"></div>
 </div>
@@ -112,27 +157,59 @@
 <script>
 let player;
 let lagiMain = false;
+let playerSiap = false;
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('playerYT', {
     height: '1',
     width: '1',
     videoId: 'jia3fhBQ8qI',
-    playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'jia3fhBQ8qI' }
+    playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'jia3fhBQ8qI' },
+    events: { 'onReady': function(){ playerSiap = true; } }
   });
 }
 function putarLagu() {
   let btn = document.getElementById('btnLagu');
+  if (!playerSiap) { btn.textContent = '⏳ Lagi loading lagunya...'; return; }
   if (!lagiMain) {
     player.playVideo();
     lagiMain = true;
-    btn.textContent = '⏸️ Pause Lagunya';
+    btn.textContent = '⏸️ Pause Penjaga Hati';
   } else {
     player.pauseVideo();
     lagiMain = false;
-    btn.textContent = '🎵 Putar Lagu Buat Kamu ❤️';
+    btn.textContent = '🎵 Putar Penjaga Hati ❤️';
   }
 }
+function pindah(dari, ke){
+  document.getElementById(dari).classList.remove('aktif');
+  document.getElementById(ke).classList.add('aktif');
+  window.scrollTo(0,0);
+}
+function buka(){ pindah('layar0','layar1'); hujanHati(); }
+function hujanHati(){
+  setInterval(function(){
+    var h = document.createElement('div');
+    h.className = 'hati';
+    h.innerHTML = ['❤️','💖','💘','💕','💓','🥰'][Math.floor(Math.random()*6)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (20 + Math.random()*25) + 'px';
+    h.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    document.body.appendChild(h);
+    setTimeout(function(){ h.remove(); }, 5000);
+  }, 300);
+}
+function kabur(){
+  var b = document.getElementById('btnGak');
+  b.style.position = 'fixed';
+  b.style.left = Math.random()*70 + 'vw';
+  b.style.top = Math.random()*70 + 'vh';
+}
+function diterima(){
+  document.getElementById('hasil').innerHTML = "YEEEY! AKU TAU KAMU JUGA SAYANG AKU! ❤️<br>MAKASIH YA UDAH MAU JADI BUBUB-NYA AKU TERUS. AKU SAYANG KAMU POLLL!";
+  document.getElementById('btnGak').style.display = 'none';
+  hujanHati();
+}
+hujanHati();
 </script>
-
 </body>
 </html>
