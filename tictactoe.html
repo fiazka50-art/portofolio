@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic Tac Toe - Firdaus</title>
+<link rel="stylesheet" href="tictactoe.css">
+</head>
+<body>
+
+<div class="bubble" style="width:80px; height:80px; left:10%;"></div>
+<div class="bubble" style="width:50px; height:50px; left:70%; animation-delay:2s;"></div>
+<div class="bubble" style="width:100px; height:100px; left:40%; animation-delay:4s;"></div>
+
+<div class="wrap">
+  <h1>❌⭕ Tic Tac Toe</h1>
+  <p class="subtitle">Main sama temen atau lawan komputer!</p>
+
+  <div class="mode">
+    <button id="btn2p" class="mode-btn active" onclick="setMode('2p')">👥 2 Pemain</button>
+    <button id="btnBot" class="mode-btn" onclick="setMode('bot')">🤖 Lawan Komputer</button>
+  </div>
+
+  <p id="status">Giliran: ❌</p>
+  <p id="skor">❌ : 0 | ⭕ : 0 | Seri : 0</p>
+
+  <div class="board" id="board">
+    <button class="cell" onclick="main(0)"></button>
+    <button class="cell" onclick="main(1)"></button>
+    <button class="cell" onclick="main(2)"></button>
+    <button class="cell" onclick="main(3)"></button>
+    <button class="cell" onclick="main(4)"></button>
+    <button class="cell" onclick="main(5)"></button>
+    <button class="cell" onclick="main(6)"></button>
+    <button class="cell" onclick="main(7)"></button>
+    <button class="cell" onclick="main(8)"></button>
+  </div>
+
+  <button class="btn-reset" onclick="resetGame()">🔄 Main Lagi</button>
+  <br>
+  <a href="index.html" class="btn-home">⬅ Balik ke Home</a>
+</div>
+
+<script src="tictactoe.js"></script>
+</body>
+</html>

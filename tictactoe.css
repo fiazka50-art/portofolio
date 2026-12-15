@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: white; font-family: sans-serif; text-align: center;
+  padding: 30px 16px; min-height: 100vh;
+  background: linear-gradient(-45deg, #0f172a, #1e293b, #0c4a6e, #38bdf8);
+  background-size: 400% 400%;
+  animation: gerak 15s ease infinite;
+  overflow-x: hidden;
+}
+@keyframes gerak {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.bubble { position: fixed; border-radius: 50%; background: rgba(56,189,248,0.2); animation: naik 12s linear infinite; z-index: 0; pointer-events: none; }
+@keyframes naik { from { transform: translateY(100vh) scale(0.5); opacity: 0; } to { transform: translateY(-10vh) scale(1.2); opacity: 1; } }
+
+.wrap { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; width: 100%; }
+h1 { font-size: clamp(26px, 7vw, 34px); margin: 10px 0 5px; }
+.subtitle { color: #cbd5e1; margin: 0 0 18px; }
+
+.mode { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+.mode-btn { flex: 1; background: #1e293b; color: white; border: 2px solid #334155; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; }
+.mode-btn.active { background: #38bdf8; color: black; border-color: #38bdf8; }
+
+#status { font-size: 18px; font-weight: bold; margin: 10px 0 4px; }
+#skor { color: #cbd5e1; margin: 0 0 18px; font-size: 15px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 20px;
+}
+.cell {
+  aspect-ratio: 1 / 1;
+  background: rgba(30,41,59,0.95);
+  border: 2px solid #38bdf8;
+  border-radius: 14px;
+  color: white;
+  font-size: clamp(36px, 11vw, 48px);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cell:hover { transform: scale(1.04); background: #1e293b; }
+.cell.winner { background: #38bdf8; color: black; }
+
+.btn-reset { background: #38bdf8; color: black; border: none; padding: 13px 24px; border-radius: 12px; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; max-width: 360px; }
+.btn-home { display: inline-block; margin-top: 14px; background: rgba(255,255,255,0.15); color: white; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+
+@media (max-width: 480px) {
+  body { padding: 24px 12px; }
+  .board { gap: 8px; max-width: 320px; }
+}
