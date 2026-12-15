@@ -185,7 +185,17 @@ function pindah(dari, ke){
   document.getElementById(ke).classList.add('aktif');
   window.scrollTo(0,0);
 }
-function buka(){ pindah('layar0','layar1'); hujanHati(); }
+function buka(){
+  pindah('layar0','layar1');
+  hujanHati();
+  setTimeout(function(){
+    if(playerSiap && !lagiMain){
+      player.playVideo();
+      lagiMain = true;
+      document.getElementById('btnLagu').textContent = '⏸️ Pause Penjaga Hati';
+    }
+  }, 500);
+}
 function hujanHati(){
   setInterval(function(){
     var h = document.createElement('div');
